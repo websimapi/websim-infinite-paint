@@ -5,6 +5,7 @@ export const SETTINGS = {
     // Color settings
     COLOR_CHANGE_INTERVAL: 1000, // Time in ms between color changes
     COLOR_STEPS: 18, // How many colors in the rainbow cycle
+    DEFAULT_COLOR: 0x000000, // Default black color
     
     // Performance settings
     BATCH_SIZE: 100, // How many points to batch before rendering
@@ -16,4 +17,3 @@ export const SETTINGS = {
     MIN_ZOOM: 0.1, // Minimum zoom level
     MAX_ZOOM: 5, // Maximum zoom level
 };
-

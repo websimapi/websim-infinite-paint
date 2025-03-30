@@ -1,10 +1,10 @@
-import * as PIXI from 'pixi.js';
+import { Application, Container, Graphics, utils } from 'pixi.js';
 import { SETTINGS } from './config.js';
 
 class InfinitePaint {
     constructor() {
         this.room = new WebsimSocket();
-        this.app = new PIXI.Application({
+        this.app = new Application({
             resizeTo: window,
             antialias: true,
             backgroundAlpha: 0,
@@ -14,10 +14,13 @@ class InfinitePaint {
         document.getElementById('paintCanvas').appendChild(this.app.view);
         
         this.colorIndicator = document.getElementById('colorIndicator');
-        this.container = new PIXI.Container();
-        this.pointsContainer = new PIXI.Container();
+        this.container = new Container();
+        this.pointsContainer = new Container();
         this.container.addChild(this.pointsContainer);
         this.app.stage.addChild(this.container);
+        
+        // Set default color to black
+        this.colorIndicator.style.backgroundColor = '#000000';
         
         this.points = {};
         this.isPainting = false;
@@ -110,7 +113,7 @@ class InfinitePaint {
         const { x, y, colorIndex } = point;
         
         // Create a circle graphic
-        const graphic = new PIXI.Graphics();
+        const graphic = new Graphics();
         const color = this.getColorFromIndex(colorIndex);
         
         graphic.beginFill(color);
@@ -125,9 +128,14 @@ class InfinitePaint {
     }
     
     getColorFromIndex(index) {
+        // If index is 0, return black
+        if (index === 0) {
+            return SETTINGS.DEFAULT_COLOR;
+        }
+        
         // Create a rainbow cycle of colors
-        const hue = (index % SETTINGS.COLOR_STEPS) * (360 / SETTINGS.COLOR_STEPS);
-        return PIXI.utils.rgb2hex([
+        const hue = ((index - 1) % SETTINGS.COLOR_STEPS) * (360 / SETTINGS.COLOR_STEPS);
+        return utils.rgb2hex([
             ...this.hslToRgb(hue / 360, 1, 0.5)
         ]);
     }
