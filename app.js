@@ -312,4 +312,3 @@ document.addEventListener('DOMContentLoaded', () => {
     // Prevent right-click context menu
     document.addEventListener('contextmenu', e => e.preventDefault());
 });
-
